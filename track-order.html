@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order - FarmDirect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2D5016;
+            --secondary-color: #6BAE2E;
+            --accent-color: #FFA500;
+            --light-bg: #F5F7F0;
+            --border-color: #E0E0E0;
+            --text-dark: #1A1A1A;
+            --text-light: #666666;
+            --success-color: #4CAF50;
+            --error-color: #F44336;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            color: var(--text-dark);
+            background-color: #FAFBF8;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: white;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2D5016 0%, #6BAE2E 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-button {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .icon-button:hover {
+            background-color: #E8EFE3;
+        }
+
+        /* ===== TOP APP BAR ===== */
+        .top-app-bar {
+            background-color: white;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #E8EFE3;
+        }
+
+        .page-title {
+            flex: 1;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .track-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* ===== ORDER HEADER ===== */
+        .order-header {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .order-header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .order-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .order-action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .order-action-btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .order-action-btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .order-action-btn-primary:hover {
+            background-color: #5A9A26;
+        }
+
+        .order-action-btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .order-action-btn-secondary:hover {
+            background-color: var(--light-bg);
+        }
+
+        /* ===== TRACKING TIMELINE ===== */
+        .tracking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .tracking-card h2 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 12px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 32px;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            width: 52px;
+            height: 52px;
+            background-color: #E8F5E9;
+            border: 2px solid var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-marker.active {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(107, 174, 46, 0.15);
+        }
+
+        .timeline-marker.pending {
+            background-color: #F5F7F0;
+            border-color: var(--border-color);
+        }
+
+        .timeline-content {
+            padding: 8px 0;
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .timeline-description {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ===== MAP SECTION ===== */
+        .map-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, #2D5016 0%, #6BAE2E 100%);
+            border-radius: 12px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-label {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .driver-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .driver-avatar {
+            width: 48px;
+            height: 48px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .driver-details {
+            flex: 1;
+        }
+
+        .driver-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .driver-status {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ===== PRODUCT DETAILS ===== */
+        .product-details-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-details-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px 0;
+        }
+
+        .product-item:not(:last-child) {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2D5016 0%, #6BAE2E 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .product-quantity {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .price-info {
+            text-align: right;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        .notifications-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .notifications-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .notification-description {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .toggle-item:not(:last-child) {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .toggle-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .toggle-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background-color: #E0E0E0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: relative;
+        }
+
+        .toggle-switch.active {
+            background-color: var(--secondary-color);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 22px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #FAFBF8;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        .nav-items {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .nav-item-icon {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-item:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .track-container {
+                padding: 16px;
+            }
+
+            .order-action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .product-item {
+                gap: 12px;
+            }
+
+            .product-image {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+
+            .map-container {
+                height: 200px;
+            }
+
+            .bottom-nav {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 64px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .track-container {
+                padding: 12px;
+            }
+
+            .order-header {
+                padding: 16px;
+            }
+
+            .order-header h1 {
+                font-size: 20px;
+            }
+
+            .timeline::before {
+                left: 18px;
+            }
+
+            .timeline-item {
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+
+            .timeline-marker {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .tracking-card,
+            .map-card,
+            .product-details-card,
+            .notifications-card {
+                padding: 16px;
+            }
+
+            .product-details-card h3,
+            .notifications-card h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP APP BAR -->
+    <div class="top-app-bar">
+        <a href="shop-products.html" class="back-button" title="Back">←</a>
+        <div class="page-title">Track Your Order</div>
+        <button class="icon-button" title="Help">?</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="track-container">
+        <!-- ORDER HEADER -->
+        <div class="order-header">
+            <h1>Order #FD-2024-001234</h1>
+            <div class="order-info-item">
+                <span>📍</span>
+                <span>Order placed on Mar 15, 2024 at 2:30 PM</span>
+            </div>
+            <div class="order-action-buttons">
+                <button class="order-action-btn order-action-btn-primary">
+                    📞 Contact Support
+                </button>
+                <button class="order-action-btn order-action-btn-secondary">
+                    📥 Download Invoice
+                </button>
+            </div>
+        </div>
+
+        <!-- TRACKING TIMELINE -->
+        <div class="tracking-card">
+            <h2>Delivery Status</h2>
+            <div class="timeline">
+                <!-- Step 1: Confirmed -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">✓</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Order Confirmed</div>
+                        <div class="timeline-date">Mar 15, 2024 • 2:30 PM</div>
+                        <div class="timeline-description">Your order has been confirmed and we're preparing it for shipment.</div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Processing -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">⚙️</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Processing</div>
+                        <div class="timeline-date">Mar 15, 2024 • 3:15 PM</div>
+                        <div class="timeline-description">Your items are being carefully picked and packed from our warehouse.</div>
+                    </div>
+                </div>
+
+                <!-- Step 3: In Transit -->
+                <div class="timeline-item">
+                    <div class="timeline-marker active">🚚</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">In Transit</div>
+                        <div class="timeline-date">Mar 16, 2024 • 8:45 AM</div>
+                        <div class="timeline-description">Your order is on its way! The driver will arrive within 2-3 hours.</div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Out for Delivery -->
+                <div class="timeline-item">
+                    <div class="timeline-marker pending">📦</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Out for Delivery</div>
+                        <div class="timeline-date">Expected today</div>
+                        <div class="timeline-description">Your order is with the driver and will be delivered soon.</div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Delivered -->
+                <div class="timeline-item">
+                    <div class="timeline-marker pending">🏠</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Delivered</div>
+                        <div class="timeline-date">Expected by 4:00 PM</div>
+                        <div class="timeline-description">Your fresh produce will arrive at your doorstep.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAP & DRIVER INFO -->
+        <div class="map-card">
+            <div class="map-container">
+                📍 Live Location Map Goes Here
+                <div class="map-label">
+                    <span>📍</span>
+                    <span>2.5 km away</span>
+                </div>
+            </div>
+
+            <div class="driver-info">
+                <div class="driver-avatar">🚗</div>
+                <div class="driver-details">
+                    <div class="driver-name">Rajesh Kumar</div>
+                    <div class="driver-status">Professional Farmer • Rating: 4.8 ⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div class="product-details-card">
+            <h3>
+                <span>📦</span>
+                <span>Order Details</span>
+            </h3>
+
+            <div class="product-item">
+                <div class="product-image">🍅</div>
+                <div class="product-info">
+                    <div class="product-name">Organic Tomatoes</div>
+                    <div class="product-quantity">Quantity: 2kg</div>
+                    <span class="product-badge">Fresh from Farm</span>
+                </div>
+                <div class="price-info">
+                    <div class="price">₹120</div>
+                </div>
+            </div>
+
+            <!-- Price Summary -->
+            <div style="padding: 16px 0; border-top: 1px solid var(--border-color); margin-top: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px;">
+                    <span>Subtotal</span>
+                    <span>₹120</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px;">
+                    <span>Delivery Fee</span>
+                    <span>₹30</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border-color); font-weight: 700; font-size: 16px;">
+                    <span>Total Amount</span>
+                    <span>₹150</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTIFICATION PREFERENCES -->
+        <div class="notifications-card">
+            <h3>
+                <span>🔔</span>
+                <span>Notification Preferences</span>
+            </h3>
+
+            <p class="notification-description">
+                Stay informed about your order's journey from the farm to your door.
+            </p>
+
+            <div class="toggle-item">
+                <div class="toggle-label">
+                    <div class="toggle-icon">✉️</div>
+                    <div class="toggle-text">
+                        <h4>Email Updates</h4>
+                        <p>Receive order status via email</p>
+                    </div>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+            </div>
+
+            <div class="toggle-item">
+                <div class="toggle-label">
+                    <div class="toggle-icon">💬</div>
+                    <div class="toggle-text">
+                        <h4>SMS/WhatsApp Updates</h4>
+                        <p>Get instant notifications on mobile</p>
+                    </div>
+                </div>
+                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 FarmDirect. Track your fresh produce in real-time.</p>
+        </div>
+    </footer>
+
+    <!-- BOTTOM NAVIGATION (Mobile) -->
+    <div class="bottom-nav">
+        <div class="nav-items">
+            <a href="farmer-dashboard.html" class="nav-item">
+                <span class="nav-item-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="shop-products.html" class="nav-item">
+                <span class="nav-item-icon">🛍️</span>
+                <span>Shop</span>
+            </a>
+            <a href="track-order.html" class="nav-item active">
+                <span class="nav-item-icon">📦</span>
+                <span>Orders</span>
+            </a>
+            <a href="index.html" class="nav-item">
+                <span class="nav-item-icon">👤</span>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Toggle switch functionality
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Button actions
+        document.querySelector('.order-action-btn').addEventListener('click', function() {
+            alert('Opening support chat...');
+        });
+
+        document.querySelectorAll('.order-action-btn')[1].addEventListener('click', function() {
+            alert('Downloading invoice...');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - FarmDirect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2D5016;
+            --secondary-color: #6BAE2E;
+            --accent-color: #FFA500;
+            --light-bg: #F5F7F0;
+            --border-color: #E0E0E0;
+            --text-dark: #1A1A1A;
+            --text-light: #666666;
+            --success-color: #4CAF50;
+            --error-color: #F44336;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            color: var(--text-dark);
+            background-color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #FFFFFF;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2D5016 0%, #6BAE2E 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-button {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .icon-button:hover {
+            background-color: #E8EFE3;
+        }
+
+        /* ===== TOP APP BAR ===== */
+        .top-app-bar {
+            background-color: white;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #E8EFE3;
+        }
+
+        .page-title {
+            flex: 1;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .menu-button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .menu-button:hover {
+            background-color: #E8EFE3;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .welcome-section {
+            margin-bottom: 48px;
+        }
+
+        .welcome-section h1 {
+            font-size: clamp(24px, 5vw, 32px);
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .welcome-section p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        /* ===== CARD GRID ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-title-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--light-bg);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .card-stat {
+            font-size: 12px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-icon {
+            color: var(--secondary-color);
+        }
+
+        /* ===== LARGE CARD ===== */
+        .large-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.05) 0%, rgba(107, 174, 46, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .large-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(107, 174, 46, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .large-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .card-header-text h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .card-header-text p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .card-action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .action-btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .action-btn-primary:hover {
+            background-color: #5A9A26;
+        }
+
+        .action-btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .action-btn-secondary:hover {
+            background-color: var(--light-bg);
+        }
+
+        /* ===== ORDERS SECTION ===== */
+        .orders-section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .view-all-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .view-all-link:hover {
+            color: #5A9A26;
+        }
+
+        .orders-list {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .order-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: background-color 0.3s;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item:hover {
+            background-color: #F9FAF7;
+        }
+
+        .order-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .order-info {
+            flex: 1;
+        }
+
+        .order-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .order-date {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .order-status {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .order-action {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background-color: var(--light-bg);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 16px;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .order-action:hover {
+            background-color: #E8EFE3;
+            color: var(--primary-color);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #FAFBF8;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        .nav-items {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .nav-item-icon {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-item:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 24px 16px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .welcome-section {
+                margin-bottom: 32px;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+                margin-bottom: 6px;
+            }
+
+            .section-header h2 {
+                font-size: 20px;
+            }
+
+            .card-value {
+                font-size: 28px;
+            }
+
+            .bottom-nav {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 64px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-app-bar {
+                padding: 8px 12px;
+            }
+
+            .page-title {
+                font-size: 16px;
+            }
+
+            .dashboard-container {
+                padding: 16px 12px;
+            }
+
+            .card-action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .order-item {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .card-grid {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP APP BAR -->
+    <div class="top-app-bar">
+        <a href="index.html" class="back-button" title="Back">←</a>
+        <div class="page-title">Farmer Dashboard</div>
+        <button class="menu-button" title="Menu">⋯</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-container">
+        <!-- WELCOME SECTION -->
+        <div class="welcome-section">
+            <h1>Hello, Green Valley Farm! 👋</h1>
+            <p>Here's what's happening today on the farm.</p>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="card-grid">
+            <!-- TOTAL SALES CARD -->
+            <div class="large-card">
+                <div class="large-card-content">
+                    <div class="card-header">
+                        <div class="card-icon">💰</div>
+                        <div class="card-header-text">
+                            <h3>Total Sales</h3>
+                            <p>This month's revenue</p>
+                        </div>
+                    </div>
+                    <div class="card-value">₹42,500</div>
+                    <div class="card-stat">
+                        <span class="stat-icon">↑</span>
+                        <span>+12% from last month</span>
+                    </div>
+                    <div class="card-action-buttons">
+                        <button class="action-btn action-btn-primary">View Analytics</button>
+                        <button class="action-btn action-btn-secondary">Download Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOTAL PRODUCTS CARD -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-title-icon">📦</span>
+                    <span>Total Products</span>
+                </div>
+                <div class="card-value">23</div>
+                <div class="card-stat">
+                    <span class="stat-icon">✓</span>
+                    <span>Active listings</span>
+                </div>
+            </div>
+
+            <!-- NEW ORDERS CARD -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-title-icon">📋</span>
+                    <span>New Orders</span>
+                </div>
+                <div class="card-value">8</div>
+                <div class="card-stat">
+                    <span class="stat-icon">✓</span>
+                    <span>Pending fulfillment</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECENT ORDERS SECTION -->
+        <div class="orders-section">
+            <div class="section-header">
+                <h2>Recent Orders</h2>
+                <a href="#" class="view-all-link">View All →</a>
+            </div>
+
+            <div class="orders-list">
+                <!-- ORDER 1 -->
+                <div class="order-item">
+                    <div class="order-icon">🥬</div>
+                    <div class="order-info">
+                        <div class="order-title">Fresh Spinach Bundle</div>
+                        <div class="order-date">Today at 2:30 PM</div>
+                        <div style="margin-top: 8px;">
+                            <span class="order-status">Processing</span>
+                        </div>
+                    </div>
+                    <button class="order-action" title="View details">→</button>
+                </div>
+
+                <!-- ORDER 2 -->
+                <div class="order-item">
+                    <div class="order-icon">🍅</div>
+                    <div class="order-info">
+                        <div class="order-title">Organic Tomatoes (5kg)</div>
+                        <div class="order-date">Yesterday at 10:15 AM</div>
+                        <div style="margin-top: 8px;">
+                            <span class="order-status" style="background-color: #E3F2FD; color: #1976D2;">Shipped</span>
+                        </div>
+                    </div>
+                    <button class="order-action" title="View details">→</button>
+                </div>
+
+                <!-- ORDER 3 -->
+                <div class="order-item">
+                    <div class="order-icon">🥕</div>
+                    <div class="order-info">
+                        <div class="order-title">Mixed Vegetables Box</div>
+                        <div class="order-date">2 days ago at 4:45 PM</div>
+                        <div style="margin-top: 8px;">
+                            <span class="order-status" style="background-color: #F3E5F5; color: #7B1FA2;">Delivered</span>
+                        </div>
+                    </div>
+                    <button class="order-action" title="View details">→</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 FarmDirect. Your trusted farm-to-table platform.</p>
+        </div>
+    </footer>
+
+    <!-- BOTTOM NAVIGATION (Mobile) -->
+    <div class="bottom-nav">
+        <div class="nav-items">
+            <a href="farmer-dashboard.html" class="nav-item active">
+                <span class="nav-item-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="shop-products.html" class="nav-item">
+                <span class="nav-item-icon">🛍️</span>
+                <span>Shop</span>
+            </a>
+            <a href="track-order.html" class="nav-item">
+                <span class="nav-item-icon">📦</span>
+                <span>Orders</span>
+            </a>
+            <a href="index.html" class="nav-item">
+                <span class="nav-item-icon">👤</span>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Simple navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
